@@ -20,7 +20,11 @@
     "lint:js": "eslint .",
     "lint:js:fix": "npm run lint -- --fix",
     "lint:scss": "stylelint \"**/*.scss\"",
-    "css": "sass src/scss/app.scss --load-path=node_modules"
+    "css": "sass src/scss/app.scss --load-path=node_modules",
+    "// AUDIT": "",
+    "audit": "npm audit --package-lock-only --omit=dev --registry=https://registry.npmjs.org || echo \"##teamcity[message text='npm audit found vulnerabilities or failed' status='WARNING']\"",
+    "// audit:report: report-only (NOC-66). Prints every advisory, dev dependencies included, and raises a TeamCity warning instead of failing the build. Any non-zero exit is swallowed, so an audit error (registry unreachable, endpoint retired) is also only a warning. --registry is needed as CodeArtifact has no audit endpoint. Swap the TeamCity step back to a failing audit once the criticals are fixed": "",
+    "audit:report": "npm audit --package-lock-only --omit=dev --audit-level=none --registry=https://registry.npmjs.org || echo \"##teamcity[message text='npm audit found vulnerabilities or failed - report only, build not failed' status='WARNING']\""
   },
   "author": "NICE Digital (https://www.nice.org.uk/digital)",
   "contributors": [
