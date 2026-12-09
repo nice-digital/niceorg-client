@@ -64,7 +64,7 @@
     bottom: 0;
     content: '';
     left: 50%;
-    margin-left: -(rem(spacing.$xx-small));
+    margin-left: -(utils.rem(spacing.$xx-small));
     position: absolute;
     top: 0;
     width: utils.rem(spacing.$x-small);
