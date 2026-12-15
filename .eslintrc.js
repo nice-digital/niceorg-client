@@ -11,7 +11,7 @@ module.exports = {
 	],
 	settings: {
 		react: {
-			version: "detect"
+			version: "17.0" // react is aliased to preact/compat in webpack.common.js; the installed react 18 is only a peer dependency, so "detect" would lint against the wrong API
 		}
 	},
 	globals: {
